@@ -1,0 +1,296 @@
+{
+  "minimum_required": 4.5,
+  "checked_pairs": 36,
+  "minimum_ratio": 4.59,
+  "passed": true,
+  "results": [
+    {
+      "mode": "light",
+      "pair": "--label / --bg",
+      "foreground": "#1d1d1f",
+      "background": "#ffffff",
+      "ratio": 16.83,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label / --bg-2",
+      "foreground": "#1d1d1f",
+      "background": "#f2f2f7",
+      "ratio": 15.082,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label / --bg-grouped",
+      "foreground": "#1d1d1f",
+      "background": "#f2f2f7",
+      "ratio": 15.082,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label / --fill-2",
+      "foreground": "#1d1d1f",
+      "background": "#f5f5f7",
+      "ratio": 15.457,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label / --segment-selected",
+      "foreground": "#1d1d1f",
+      "background": "#ffffff",
+      "ratio": 16.83,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label-2 / --bg",
+      "foreground": "#62626a",
+      "background": "#ffffff",
+      "ratio": 6.044,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label-2 / --bg-2",
+      "foreground": "#62626a",
+      "background": "#f2f2f7",
+      "ratio": 5.416,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label-2 / --bg-grouped",
+      "foreground": "#62626a",
+      "background": "#f2f2f7",
+      "ratio": 5.416,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label-2 / --fill-2",
+      "foreground": "#62626a",
+      "background": "#f5f5f7",
+      "ratio": 5.551,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--label-2 / --segment-selected",
+      "foreground": "#62626a",
+      "background": "#ffffff",
+      "ratio": 6.044,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--accent-text / --bg",
+      "foreground": "#0062ce",
+      "background": "#ffffff",
+      "ratio": 5.772,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--accent-text / --fill-2",
+      "foreground": "#0062ce",
+      "background": "#f5f5f7",
+      "ratio": 5.301,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "--accent-text / --accent-soft",
+      "foreground": "#0062ce",
+      "background": "#edf4ff",
+      "ratio": 5.218,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "primary button",
+      "foreground": "#ffffff",
+      "background": "#0071ec",
+      "ratio": 4.592,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "bench label",
+      "foreground": "#dbe7f7",
+      "background": "#101827",
+      "ratio": 14.201,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "bench caption",
+      "foreground": "#a8b7cc",
+      "background": "#101827",
+      "ratio": 8.723,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "bench badge",
+      "foreground": "#dbe7f7",
+      "background": "#26354b",
+      "ratio": 9.913,
+      "passed": true
+    },
+    {
+      "mode": "light",
+      "pair": "plot labels",
+      "foreground": "#62626a",
+      "background": "#ffffff",
+      "ratio": 6.044,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label / --bg",
+      "foreground": "#f5f5f7",
+      "background": "#1c1c1e",
+      "ratio": 15.626,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label / --bg-2",
+      "foreground": "#f5f5f7",
+      "background": "#2c2c2e",
+      "ratio": 12.8,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label / --bg-grouped",
+      "foreground": "#f5f5f7",
+      "background": "#101012",
+      "ratio": 17.456,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label / --fill-2",
+      "foreground": "#f5f5f7",
+      "background": "#27272a",
+      "ratio": 13.679,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label / --segment-selected",
+      "foreground": "#f5f5f7",
+      "background": "#45454a",
+      "ratio": 8.754,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label-2 / --bg",
+      "foreground": "#b8b8c0",
+      "background": "#1c1c1e",
+      "ratio": 8.633,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label-2 / --bg-2",
+      "foreground": "#b8b8c0",
+      "background": "#2c2c2e",
+      "ratio": 7.071,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label-2 / --bg-grouped",
+      "foreground": "#b8b8c0",
+      "background": "#101012",
+      "ratio": 9.644,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label-2 / --fill-2",
+      "foreground": "#b8b8c0",
+      "background": "#27272a",
+      "ratio": 7.558,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--label-2 / --segment-selected",
+      "foreground": "#b8b8c0",
+      "background": "#45454a",
+      "ratio": 4.836,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--accent-text / --bg",
+      "foreground": "#63afff",
+      "background": "#1c1c1e",
+      "ratio": 7.378,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--accent-text / --fill-2",
+      "foreground": "#63afff",
+      "background": "#27272a",
+      "ratio": 6.459,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "--accent-text / --accent-soft",
+      "foreground": "#63afff",
+      "background": "#182b43",
+      "ratio": 6.214,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "primary button",
+      "foreground": "#ffffff",
+      "background": "#0974df",
+      "ratio": 4.59,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "bench label",
+      "foreground": "#dbe7f7",
+      "background": "#101827",
+      "ratio": 14.201,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "bench caption",
+      "foreground": "#a8b7cc",
+      "background": "#101827",
+      "ratio": 8.723,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "bench badge",
+      "foreground": "#dbe7f7",
+      "background": "#26354b",
+      "ratio": 9.913,
+      "passed": true
+    },
+    {
+      "mode": "dark",
+      "pair": "plot labels",
+      "foreground": "#b8b8c0",
+      "background": "#1c1c1e",
+      "ratio": 8.633,
+      "passed": true
+    }
+  ]
+}

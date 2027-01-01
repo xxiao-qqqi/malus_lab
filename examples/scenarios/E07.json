@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "model_version": "2.0.0",
+  "convention_version": "x-right-y-up-s3-negative-im-v1",
+  "depolarization_model": "isotropic_after_diattenuator",
+  "rng": "numpy.PCG64/SeedSequence(seed,sample_index)",
+  "config": {
+    "source": {
+      "polarization": "linear",
+      "intensity": 1.0,
+      "angle": 0.0,
+      "ellipticity": 0.5,
+      "degree": 0.6,
+      "handedness": 1
+    },
+    "elements": [
+      {
+        "name": "起偏器",
+        "kind": "polarizer",
+        "angle": 0,
+        "ideal": true,
+        "transmission_parallel": 0.95,
+        "transmission_perpendicular": 0.005,
+        "retention": 1.0,
+        "retardance": 90.0
+      },
+      {
+        "name": "检偏器",
+        "kind": "polarizer",
+        "angle": 45.0,
+        "ideal": true,
+        "transmission_parallel": 0.95,
+        "transmission_perpendicular": 0.005,
+        "retention": 1.0,
+        "retardance": 90.0
+      }
+    ],
+    "scan": {
+      "start": 0.0,
+      "stop": 360.0,
+      "step": 1.0
+    },
+    "measurement": {
+      "gain": 1.0,
+      "background": 0.02,
+      "noise": 0.01,
+      "angle_offset": 0.0,
+      "angle_noise": 0.0,
+      "seed": 20270101
+    },
+    "framework": "compare",
+    "scanned_index": -1,
+    "configuration": "double"
+  }
+}

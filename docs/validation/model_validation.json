@@ -1,0 +1,48 @@
+{
+  "generated_at": "2027-01-01T13:16:45.757323+00:00",
+  "seed": 20270101,
+  "tolerance": {
+    "atol": 1e-12,
+    "rtol": 1e-12
+  },
+  "single_analyzer_special_angles": {
+    "angles": [
+      0,
+      45,
+      90,
+      180
+    ],
+    "actual": [
+      1.0,
+      0.5000000000000002,
+      3.749399456654644e-33,
+      1.0
+    ],
+    "expected": [
+      1,
+      0.5,
+      0,
+      1
+    ]
+  },
+  "natural_double_45": {
+    "actual": 0.25,
+    "expected": 0.25
+  },
+  "natural_triple_0_45_90": {
+    "actual": 0.12500000000000003,
+    "expected": 0.125
+  },
+  "independent_frameworks": {
+    "random_configurations": 256,
+    "scan_points_each": 361,
+    "max_stage_or_scan_stokes_error": 1.2212453270876722e-15,
+    "max_scan_intensity_error": 1.2212453270876722e-15
+  },
+  "nonideal_analytic": {
+    "random_configurations": 512,
+    "scan_points_each": 361,
+    "max_intensity_error": 2.220446049250313e-16
+  },
+  "passed": true
+}

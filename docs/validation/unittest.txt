@@ -1,0 +1,41 @@
+test_constant_data_r2_and_axis_undefined (test_core.AnalysisTests.test_constant_data_r2_and_axis_undefined) ... ok
+test_constrained_fit_and_negative_r2 (test_core.AnalysisTests.test_constrained_fit_and_negative_r2) ... ok
+test_fit_requires_terminal_analyzer (test_core.AnalysisTests.test_fit_requires_terminal_analyzer) ... ok
+test_insufficient_distinct_angles (test_core.AnalysisTests.test_insufficient_distinct_angles) ... ok
+test_least_squares_recovery (test_core.AnalysisTests.test_least_squares_recovery) ... ok
+test_measurement_input_limits (test_core.AnalysisTests.test_measurement_input_limits) ... ok
+test_near_constant_r2_undefined (test_core.AnalysisTests.test_near_constant_r2_undefined) ... ok
+test_negative_readings_preserved (test_core.AnalysisTests.test_negative_readings_preserved) ... ok
+test_noise_reproducible_per_sample (test_core.AnalysisTests.test_noise_reproducible_per_sample) ... ok
+test_robust_fit_resists_outlier (test_core.AnalysisTests.test_robust_fit_resists_outlier) ... ok
+test_series_fit_and_parameter_snapshot (test_core.AnalysisTests.test_series_fit_and_parameter_snapshot) ... ok
+test_all_curriculum_scenarios_are_valid (test_core.DataTests.test_all_curriculum_scenarios_are_valid) ... ok
+test_import_measurements (test_core.DataTests.test_import_measurements) ... ok
+test_json_roundtrip (test_core.DataTests.test_json_roundtrip) ... ok
+test_mueller_pure_field_has_deterministic_ellipse (test_core.DataTests.test_mueller_pure_field_has_deterministic_ellipse) ... ok
+test_nonangle_change_invalidates_scan_cache (test_core.DataTests.test_nonangle_change_invalidates_scan_cache) ... ok
+test_package_and_sqlite_owner_isolation (test_core.DataTests.test_package_and_sqlite_owner_isolation) ... ok
+test_record_immutable_and_sessions_independent (test_core.DataTests.test_record_immutable_and_sessions_independent) ... ok
+test_reduced_motion_preserves_field_without_playback (test_core.DataTests.test_reduced_motion_preserves_field_without_playback) ... ok
+test_schema_rejects_invalid (test_core.DataTests.test_schema_rejects_invalid) ... ok
+test_zero_intensity_scan_export (test_core.DataTests.test_zero_intensity_scan_export) ... ok
+test_circular_and_natural_same_intensity_different_state (test_core.ModelTests.test_circular_and_natural_same_intensity_different_state) ... ok
+test_conversion (test_core.ModelTests.test_conversion) ... ok
+test_finite_extinction_formula (test_core.ModelTests.test_finite_extinction_formula) ... ok
+test_grid_and_invalid_configuration (test_core.ModelTests.test_grid_and_invalid_configuration) ... ok
+test_ideal_scan_matches_reference_and_conserves_energy (test_core.ModelTests.test_ideal_scan_matches_reference_and_conserves_energy) ... ok
+test_independent_frameworks_random_states_and_waveplates (test_core.ModelTests.test_independent_frameworks_random_states_and_waveplates) ... ok
+test_malus_and_natural_light (test_core.ModelTests.test_malus_and_natural_light) ... ok
+test_nonideal_double_formula_and_last_depolarization (test_core.ModelTests.test_nonideal_double_formula_and_last_depolarization) ... ok
+test_nonideal_ideal_limit (test_core.ModelTests.test_nonideal_ideal_limit) ... ok
+test_partial_light_extremes (test_core.ModelTests.test_partial_light_extremes) ... ok
+test_partially_linear_formula (test_core.ModelTests.test_partially_linear_formula) ... ok
+test_passive_and_legal_stokes (test_core.ModelTests.test_passive_and_legal_stokes) ... ok
+test_rotation_period_and_zero (test_core.ModelTests.test_rotation_period_and_zero) ... ok
+test_three_polarizers_and_inserted_axis (test_core.ModelTests.test_three_polarizers_and_inserted_axis) ... ok
+test_waveplate_conserves_intensity (test_core.ModelTests.test_waveplate_conserves_intensity) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.983s
+
+OK
