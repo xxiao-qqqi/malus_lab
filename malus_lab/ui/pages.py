@@ -292,7 +292,19 @@ def lab_page():
             with ui.row().classes('lab-body'):
                 with ui.column().classes('lab-panel lab-sidebar').props('role=complementary aria-label=实验参数') as inspector:
                     sidebar()
-                with ui.column().classes('lab-workspace').props('role=main'):
+                    lesson_view()
+                    with ui.expansion('物理约定与适用边界',icon='menu_book').classes('lab-disclosure'):
+                        ui.markdown('''**两套计算路径**：完全偏振＋理想器件使用 Jones；自然光、部分偏振、非理想器件使用 Mueller。理想完全偏振时可开启双路径校验。
+
+**理想关系**：线偏振入射时 I = I_before cos²θ。自然光经第一片理想偏振片后平均强度减半。
+
+**非理想器件**：分别设置 T∥、T⊥ 与偏振保留因子 d；采用“二向色透射 → 各向同性退偏”的等效模型。消光比与退偏是不同参数。
+
+**拟合**：A cos²(β−β₀)+B。R² 为决定系数，常量数据标为不适用。结合残差、DOP 和参数解释系统偏差。
+
+**范围**：单色、正入射、固定光轴；透过率表示集总损耗。斜入射、空间衍射、多次反射、角分布散射需扩展模型。''')
+                    ui.label('Malus Lab · 探索偏振，理解光。').classes('lab-footer')
+                with ui.column().classes('lab-workspace').props('role=main') as workspace:
                     with ui.element('div').classes('lab-panel lab-metrics'):
                         metrics=[]
                         for index,label in enumerate(['扫描轴角 β','末级前光强 I₀','透射光强 I','输出偏振度 DOP']):
@@ -304,7 +316,8 @@ def lab_page():
                                 ui.icon('linear_scale',size='18px').props('aria-hidden=true')
                                 ui.label('光路与器件').classes('lab-bench-title')
                             ui.label('拖动透振轴 · Shift 吸附 15°').classes('lab-bench-hint')
-                        stage=ui.interactive_image(size=(1000,290),content='',on_mouse=drag,events=['mousedown','mousemove','mouseup','mouseleave']).classes('lab-bench-image').props('role=img aria-label=可交互光路图，请使用实验设置中的角度输入框或滑块调整器件')
+                        with ui.element('div').classes('lab-bench-viewport'):
+                            stage=ui.interactive_image(size=(1000,290),content='',on_mouse=drag,events=['mousedown','mousemove','mouseup','mouseleave']).classes('lab-bench-image').props('role=img aria-label=可交互光路图，请使用实验设置中的角度输入框或滑块调整器件')
                         bench_path=ui.label('').classes('lab-bench-path')
                         with ui.row().classes('lab-bench-footer'):
                             bench_state=ui.label('').classes('lab-bench-caption')
@@ -314,13 +327,12 @@ def lab_page():
                             play_button=button('播放扫描',icon='play_arrow',on_click=toggle_play).props('unelevated no-caps').classes('lab-primary')
                             button('重置实验',icon='restart_alt',on_click=reset).props('flat no-caps').classes('lab-toolbar-button')
                         summary=ui.label('').classes('lab-caption')
-                    lesson_view()
                     with ui.column().classes('lab-panel lab-analysis'):
                         with ui.tabs().classes('lab-tabs').props('align=justify no-caps') as tabs:
                             for name,label,icon in [('explore','光强曲线','show_chart'),('compare','状态校验','rule'),('measure','测量拟合','science'),('field','电场偏振','waves'),('records','实验记录','inventory_2')]:
                                 ui.tab(name,label=label,icon=icon)
-                        with ui.tab_panels(tabs,value='explore',animated=False).classes('w-full bg-transparent'):
-                            with ui.tab_panel('explore'):
+                        with ui.tab_panels(tabs,value='explore',animated=False).classes('lab-analysis-panels w-full bg-transparent'):
+                            with ui.tab_panel('explore').classes('lab-curve-panel'):
                                 with ui.row().classes('lab-chart-heading'):
                                     with ui.column().classes('gap-0'):
                                         ui.label('光强与轴角').classes('lab-chart-title')
@@ -331,13 +343,13 @@ def lab_page():
                                         svg_export.disable()
                                 curve=LabPlot({}).classes('lab-plot lab-curve').props('tabindex=0 role=group aria-label=光强曲线，按左右方向键调整轴角')
                                 scan_note=ui.label('').classes('lab-note w-full')
-                            with ui.tab_panel('compare'):
+                            with ui.tab_panel('compare').classes('lab-scroll-panel'):
                                 ui.label('逐级 Stokes 状态').classes('text-sm font-bold mb-3')
                                 stage_table=table([('stage','位置'),('intensity','光强'),('dop','DOP'),('s1','S₁'),('s2','S₂'),('s3','S₃')]);stage_table.props('hide-bottom')
                                 comparison_note=ui.label('').classes('lab-note w-full mt-4')
                                 comparison_table=table([('stage','位置'),('jones','Jones 光强'),('mueller','Mueller 光强'),('error','最大 Stokes 分量差')]);comparison_table.props('hide-bottom')
                                 button('逐级状态 CSV',on_click=lambda:ui.download.content(stage_csv(lab.config),'stages.csv')).props('flat no-caps').classes('mt-3')
-                            with ui.tab_panel('measure'):
+                            with ui.tab_panel('measure').classes('lab-scroll-panel'):
                                 ui.label('模拟测量 / 导入实测 → 最小二乘 → 参数与残差').classes('text-sm font-bold mb-4')
                                 with ui.element('div').classes('lab-measurement-settings'):
                                     for key,label,step in [('noise','读出噪声 σ',.005),('background','背景',.01),('gain','增益',.1),('angle_offset','角度零偏 (°)',.5),('angle_noise','角度噪声 (°)',.1),('seed','种子',1)]:
@@ -357,7 +369,7 @@ def lab_page():
                                     button('测量 CSV',icon='download',on_click=lambda:ui.download.content(measurement_csv(lab.series),'measurements.csv') if lab.series else ui.notify('请先测量')).props('flat no-caps')
                                     button('恢复该组测量条件',on_click=lambda:restore_measurement_config()).props('flat no-caps')
                                 ui.label('CSV 字段：angle_deg、intensity，可选 uncertainty。原始负读数会保留。').classes('lab-caption mt-2')
-                            with ui.tab_panel('field'):
+                            with ui.tab_panel('field').classes('lab-scroll-panel'):
                                 with ui.row().classes('w-full items-center gap-4'):
                                     field_stage=ui.select({},value=None,label='观察位置',on_change=lambda e:change_field_stage(e.value)).props('outlined dense').classes('w-48')
                                     ui.switch('归一化看形状',value=False,on_change=lambda e:change_normalized(e.value))
@@ -368,7 +380,7 @@ def lab_page():
                                 with ui.expansion('庞加莱球 / Stokes 状态',icon='public').classes('w-full mt-3') as sphere_expansion:
                                     sphere=LabPlot({}).classes('lab-plot')
                                 ui.label('约定：光沿 +z 传播，0°沿 +x，S₃=−2 Im(Ex Ey*)；球内半径为 DOP。').classes('lab-caption')
-                            with ui.tab_panel('records'):
+                            with ui.tab_panel('records').classes('lab-scroll-panel'):
                                 with ui.row().classes('w-full items-center gap-3 mb-4'):
                                     record_name=ui.input('实验名称',placeholder='如：自然光 / 双偏振片').props('outlined dense').classes('flex-1')
                                     button('保存并加入对比',icon='bookmark_add',on_click=save_record).props('unelevated no-caps').classes('lab-primary')
@@ -377,17 +389,6 @@ def lab_page():
                                     button('导出场景 JSON',on_click=lambda:ui.download.content(schema.dumps(lab.config),'malus_scene.json')).props('outline no-caps')
                                     ui.upload(label='载入场景 JSON',on_upload=load_scene,auto_upload=True,max_file_size=2_000_000).props('accept=.json flat bordered color=transparent text-color=inherit').classes('w-72')
                                 ui.label('在当前浏览器恢复实验，或通过场景和实验包分享条件与结果。').classes('lab-caption mt-3')
-                    with ui.expansion('物理约定与适用边界',icon='menu_book').classes('lab-disclosure'):
-                        ui.markdown('''**两套计算路径**：完全偏振＋理想器件使用 Jones；自然光、部分偏振、非理想器件使用 Mueller。理想完全偏振时可开启双路径校验。
-
-**理想关系**：线偏振入射时 I = I_before cos²θ。自然光经第一片理想偏振片后平均强度减半。
-
-**非理想器件**：分别设置 T∥、T⊥ 与偏振保留因子 d；采用“二向色透射 → 各向同性退偏”的等效模型。消光比与退偏是不同参数。
-
-**拟合**：A cos²(β−β₀)+B。R² 为决定系数，常量数据标为不适用。结合残差、DOP 和参数解释系统偏差。
-
-**范围**：单色、正入射、固定光轴；透过率表示集总损耗。斜入射、空间衍射、多次反射、角分布散射需扩展模型。''')
-                    ui.label('Malus Lab · 探索偏振，理解光。').classes('lab-footer')
 
     def restore_measurement_config():
         if lab.series:lab.set_config(lab.series.config);sidebar.refresh();render(force=True)
@@ -490,6 +491,9 @@ def lab_page():
         ui.timer(.05,resize_visible,once=True)
 
     def tab_change(e):
+        if e.value=='explore':workspace.classes(remove='lab-workspace-expanded')
+        else:workspace.classes(add='lab-workspace-expanded')
+        ui.run_javascript('window.malusUI?.resetWorkspaceScroll()')
         if e.value=='field':render_field()
         ui.timer(.12,resize_visible,once=True)
 

@@ -36,6 +36,6 @@ test_three_polarizers_and_inserted_axis (test_core.ModelTests.test_three_polariz
 test_waveplate_conserves_intensity (test_core.ModelTests.test_waveplate_conserves_intensity) ... ok
 
 ----------------------------------------------------------------------
-Ran 36 tests in 1.983s
+Ran 36 tests in 1.681s
 
 OK

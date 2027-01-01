@@ -1,0 +1,83 @@
+{
+  "validated_on": "2027-01-01",
+  "method": "Actual local NiceGUI page, browser viewport override, DOM geometry and screenshots",
+  "units": "CSS pixels",
+  "baseline": {
+    "viewport_width": 1440,
+    "viewport_height": 900,
+    "document_scroll_height_before": 1525
+  },
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 900,
+      "document_scroll_width": 1440,
+      "document_scroll_height": 900,
+      "sidebar_width": 268,
+      "stage_height": 335.48,
+      "curve_canvas_height": 183.15,
+      "main_controls_in_viewport": true
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "document_scroll_width": 1536,
+      "document_scroll_height": 864,
+      "sidebar_width": 268,
+      "stage_height": 316.22,
+      "curve_canvas_height": 166.41,
+      "main_controls_in_viewport": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "document_scroll_width": 1920,
+      "document_scroll_height": 1080,
+      "sidebar_width": 268,
+      "stage_height": 431.76,
+      "curve_canvas_height": 266.86,
+      "main_controls_in_viewport": true
+    }
+  ],
+  "short_window": {
+    "width": 1366,
+    "height": 600,
+    "document_scroll_height": 600,
+    "document_scroll_top_after_wheel": 0,
+    "sidebar_scroll_top_after_wheel": 323.33,
+    "chart_panel_scroll_top_after_wheel": 94.67
+  },
+  "compact_window": {
+    "width": 390,
+    "height": 844,
+    "document_scroll_width": 390,
+    "document_scroll_height": 844,
+    "settings_drawer_toggle": true
+  },
+  "interactions": {
+    "orthogonal_extinction": true,
+    "scan_play_pause": true,
+    "reset": true,
+    "optical_axis_drag": true,
+    "lesson_e05_measurement_count": 13,
+    "lesson_e05_fit_r_squared_display": 0.99966,
+    "all_five_tabs": true
+  },
+  "browser_console_errors": [],
+  "adaptive_detail_tabs": {
+    "tabs": ["状态校验", "测量拟合", "电场偏振", "实验记录"],
+    "validated_viewports": [[1440, 900], [1536, 864], [1920, 1080]],
+    "detail_panel_height": "auto",
+    "detail_panel_overflow_y": "visible",
+    "scroll_owner": ".lab-workspace-expanded",
+    "desktop_tabs_sticky": true,
+    "measurement_scenario": "E05 with 13 points and least-squares fit",
+    "measurement_panel_height_at_1536": 1107.69,
+    "measurement_panel_height_at_390": 1374.68,
+    "measurement_fit_r_squared": 0.99966,
+    "curve_return_scroll_top": 0,
+    "curve_return_preserves_single_screen": true,
+    "passed": true
+  },
+  "passed": true
+}

@@ -8,7 +8,7 @@ COLORS=['#0062ce','#996000','#6352a2','#ae4f3d','#327559','#486f88','#7f5b86','#
 
 def layout(fig,height=330,dark=False):
     palette=plot_palette(dark)
-    fig.update_layout(template='plotly_white',height=height,margin=dict(l=48,r=20,t=35,b=42),
+    fig.update_layout(template='plotly_white',height=height,autosize=True,margin=dict(l=48,r=20,t=35,b=42),
         font=dict(family=FONT,color=palette['text'],size=12),
         paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',
         legend=dict(orientation='h',y=1.14,font=dict(size=11)),
@@ -39,7 +39,8 @@ def intensity_figure(config,sweep,result,records=(),series=None,fit=None,dark=Fa
         if fit:
             grid=np.linspace(min(p.angle for p in series.points),max(p.angle for p in series.points),361)
             fig.add_scatter(x=grid,y=fit.predict(grid),name='最小二乘拟合',line=dict(color=palette['fit'],width=2,dash='longdash'))
-    layout(fig,dark=dark)
+    layout(fig,height=None,dark=dark)
+    fig.update_layout(legend=dict(y=1.02,yanchor='bottom'))
     fig.update_xaxes(title='扫描器件轴角 β / °',range=[config.scan.start,config.scan.stop])
     fig.update_yaxes(title='平均光强 / 归一化单位')
     return fig,current_index
